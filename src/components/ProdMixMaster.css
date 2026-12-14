@@ -76,6 +76,7 @@
 
 .prodmix-hire {
   font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
   font-size: 20px;
   letter-spacing: 2px;
   color: var(--color-on-accent, #0d0d0d);
@@ -94,6 +95,7 @@
 
 .prodmix-open {
   font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
   font-size: 16px;
   letter-spacing: 2px;
   color: var(--color-accent);

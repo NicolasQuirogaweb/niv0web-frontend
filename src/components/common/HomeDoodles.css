@@ -1,0 +1,360 @@
+/* Dibujos a birome de los homes: detrás del contenido, nunca reciben el puntero. */
+.home-doodles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+.hd-ln {
+  fill: none;
+  stroke: var(--film-white);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* Mismo grosor de birome aunque el dibujo esté achicado (Sri Yantra, espiral). */
+  vector-effect: non-scaling-stroke;
+}
+
+.hd-acc {
+  stroke: var(--color-accent);
+}
+
+.hd-dot {
+  fill: var(--film-white);
+}
+
+/* Se dibuja solo, se queda, se borra y vuelve. */
+.hd-draw {
+  stroke-dasharray: var(--l, 400);
+  stroke-dashoffset: var(--l, 400);
+  animation: hd-draw 10s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes hd-draw {
+  0% { stroke-dashoffset: var(--l, 400); }
+  22%, 78% { stroke-dashoffset: 0; }
+  95%, 100% { stroke-dashoffset: calc(var(--l, 400) * -1); }
+}
+
+.hd-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hd-spin 50s linear infinite;
+}
+
+.hd-spin-fast {
+  animation-duration: 20s;
+}
+
+@keyframes hd-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Estrella de la mano: mismo ciclo y demora que el trazo de su mano (.hd-draw, 10s).
+   Aparece cuando la mano terminó de dibujarse (22%), brilla y se borra junto con ella (78-95%). */
+.hd-hand-star {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hd-hand-star 10s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes hd-hand-star {
+  0%, 22% { opacity: 0; transform: scale(0.2) rotate(-60deg); stroke: var(--color-accent); }
+  27% { opacity: 1; transform: scale(1.3) rotate(10deg); }
+  31% { transform: scale(1) rotate(0); }
+  50% { stroke: var(--film-white); }
+  78% { opacity: 1; transform: scale(1); stroke: var(--color-accent); }
+  93%, 100% { opacity: 0; transform: scale(0.5); }
+}
+
+.hd-wing {
+  transform-origin: 50px 30px;
+  animation: hd-flap 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes hd-flap {
+  to { transform: scaleY(-0.6); }
+}
+
+.hd-fire {
+  opacity: 0;
+  animation: hd-puff 14s linear infinite;
+}
+
+@keyframes hd-puff {
+  0%, 46%, 66%, 100% { opacity: 0; }
+  50%, 62% { opacity: 1; }
+}
+
+/* ---- Revólver y corazón (<DoodleGunHeart />): ciclo de 8s ---- */
+.hd-fine {
+  stroke-width: 1.2;
+  opacity: 0.8;
+}
+
+.hd-gh-gun,
+.hd-gh-flash,
+.hd-gh-smoke,
+.hd-gh-trail,
+.hd-gh-bullet,
+.hd-gh-heart,
+.hd-gh-vine,
+.hd-gh-pop,
+.hd-gh-fly {
+  animation-duration: 8s;
+  animation-iteration-count: infinite;
+}
+
+.hd-gh-float {
+  transform-box: fill-box;
+  transform-origin: 20% 80%;
+  animation: hd-gh-float 8s ease-in-out infinite;
+}
+
+/* Apunta y se acomoda; al 10-14% (el disparo) está en su lugar para que la bala salga del cañón. */
+@keyframes hd-gh-float {
+  0% { transform: translate(-6px, 6px) rotate(3deg); }
+  10%, 14% { transform: none; }
+  40% { transform: translate(4px, -8px) rotate(-4deg); }
+  70% { transform: translate(-4px, -2px) rotate(2deg); }
+  100% { transform: translate(-6px, 6px) rotate(3deg); }
+}
+
+.hd-gh-gun {
+  transform-box: fill-box;
+  transform-origin: 15% 70%;
+  animation-name: hd-gh-kick;
+}
+
+@keyframes hd-gh-kick {
+  0%, 11% { transform: none; }
+  13% { transform: rotate(-9deg) translate(-6px, 2px); }
+  22%, 100% { transform: none; }
+}
+
+.hd-gh-flash {
+  opacity: 0;
+  animation-name: hd-gh-flash;
+}
+
+@keyframes hd-gh-flash {
+  0%, 11% { opacity: 0; }
+  12%, 16% { opacity: 1; }
+  20%, 100% { opacity: 0; }
+}
+
+.hd-gh-smoke {
+  opacity: 0;
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation-name: hd-gh-smoke;
+}
+
+@keyframes hd-gh-smoke {
+  0%, 15% { opacity: 0; stroke-dashoffset: 120; transform: none; }
+  20% { opacity: 0.8; }
+  45% { stroke-dashoffset: 0; opacity: 0.6; transform: translateY(-20px); }
+  60%, 100% { opacity: 0; transform: translateY(-34px); }
+}
+
+.hd-gh-trail {
+  --l: 360;
+  stroke-dasharray: 3 10;
+  animation-name: hd-gh-trail;
+}
+
+/* La línea punteada aparece mientras pasa la bala (máscara de opacidad por tramos). */
+@keyframes hd-gh-trail {
+  0%, 12% { opacity: 0; }
+  14%, 80% { opacity: 1; }
+  92%, 100% { opacity: 0; }
+}
+
+.hd-gh-bullet {
+  opacity: 0;
+  animation-name: hd-gh-go;
+  animation-timing-function: linear;
+}
+
+@keyframes hd-gh-go {
+  0%, 12% { opacity: 0; }
+  13%, 31% { opacity: 1; }
+  33%, 100% { opacity: 0; }
+}
+
+.hd-gh-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: hd-gh-beat;
+}
+
+@keyframes hd-gh-beat {
+  0%, 32% { transform: none; }
+  35% { transform: scale(1.18) rotate(-5deg); }
+  40% { transform: scale(0.96); }
+  44%, 100% { transform: none; }
+}
+
+.hd-gh-vine {
+  stroke-dasharray: var(--l);
+  stroke-dashoffset: var(--l);
+  animation-name: hd-gh-vine;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes hd-gh-vine {
+  0%, 33% { stroke-dashoffset: var(--l); opacity: 1; }
+  55%, 86% { stroke-dashoffset: 0; opacity: 1; }
+  96%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.hd-gh-pop {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: hd-gh-pop;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes hd-gh-pop {
+  0%, 45% { opacity: 0; transform: scale(0) rotate(-40deg); }
+  55% { opacity: 1; transform: scale(1.15); }
+  60%, 86% { opacity: 1; transform: scale(1); }
+  96%, 100% { opacity: 0; transform: scale(1); }
+}
+
+.hd-gh-fly {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: hd-gh-fly;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes hd-gh-fly {
+  0%, 34% { opacity: 0; transform: translate(0, 0) scale(0.2); }
+  42% { opacity: 1; }
+  86% { opacity: 1; transform: translate(var(--x), var(--y)) scale(1) rotate(var(--r, 0deg)); }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1); }
+}
+
+/* ---- Delay de cinta (<DoodleEcho />) ---- */
+.hd-echo-lbl {
+  font: 400 15px var(--font-body);
+  fill: var(--film-white);
+  opacity: 0.85;
+}
+
+.hd-echo-tiny {
+  font-size: 10px;
+}
+
+.hd-echo-brand {
+  font: 400 26px var(--font-display);
+  fill: var(--film-white);
+}
+
+.hd-echo-knob {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hd-echo-twist var(--t, 4s) ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes hd-echo-twist {
+  from { transform: rotate(var(--a, -120deg)); }
+  to { transform: rotate(var(--b, 100deg)); }
+}
+
+.hd-echo-needle {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: hd-echo-vu 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes hd-echo-vu {
+  from { transform: rotate(-38deg); }
+  to { transform: rotate(22deg); }
+}
+
+.hd-echo-led {
+  fill: var(--film-white);
+  animation: hd-echo-led 1s steps(1) infinite;
+}
+
+@keyframes hd-echo-led {
+  50% { fill: var(--color-accent); }
+}
+
+.hd-echo-reel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hd-spin 3s linear infinite;
+}
+
+/* Celular: lunita, calavera y manito (grupo .hd-mobile) en la franja del medio, sin tocar
+   el texto, y el dragón que cruza, para que se navegue cómodo. Todo lo demás queda para pantallas grandes. */
+.hd-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .home-doodles > g > :not(.hd-mobile, .hd-dragon) {
+    display: none;
+  }
+
+  .hd-mobile {
+    display: inline;
+  }
+
+  .home-doodles {
+    opacity: 0.6;
+  }
+}
+
+/* Home fuera de la vista (otra pestaña o fuera de pantalla): todo quieto, no gasta. */
+.hd-paused,
+.hd-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Movimiento reducido: los dibujos quedan quietos y completos; el dragón no pasa. */
+@media (prefers-reduced-motion: reduce) {
+  .home-doodles * {
+    animation: none !important;
+  }
+
+  .hd-draw {
+    stroke-dashoffset: 0;
+  }
+
+  .hd-dragon {
+    display: none;
+  }
+
+  /* El disparo no tiene sentido quieto: queda el revólver y el corazón ya florecido. */
+  .hd-gh-bullet,
+  .hd-gh-trail,
+  .hd-gh-flash,
+  .hd-gh-smoke {
+    display: none;
+  }
+
+  .hd-gh-vine {
+    stroke-dashoffset: 0;
+  }
+
+  .hd-hand-star,
+  .hd-gh-pop,
+  .hd-gh-fly {
+    opacity: 1;
+  }
+}

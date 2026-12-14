@@ -1,7 +1,9 @@
 @import "./styles/tokens.css";
 html {
-  /* Bebas Neue tiene un solo peso: sin negrita ni cursiva falsas. */
+  /* Rock Salt y Reenie Beanie tienen un solo peso: sin negrita ni cursiva falsas. */
   font-synthesis: none;
+  /* Reenie Beanie tiene la x muy baja: se iguala a una fuente normal sin cambiar los tamaños. */
+  font-size-adjust: var(--font-adjust);
   /* Debajo del fondo de cada página: sin blanco al estirar la página en el celular ni mientras carga. */
   background: var(--color-bg);
 }
@@ -17,16 +19,16 @@ body {
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-    monospace;
+  font-family: var(--font-mono);
 }
 
-/* Tipografía (ADR 0006): títulos, botones y textos de interfaz con letra de serigrafía
-   de equipo vintage; el texto que se lee de corrido queda en Inter (el body). */
+/* Tipografía (ADR 0006): títulos, botones y textos de interfaz con Rock Salt (fibrón);
+   el resto queda en Reenie Beanie (el body). */
 h1, h2, h3, h4, h5, h6,
 button,
 .font-display {
   font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
   font-weight: 400;
   letter-spacing: 0.04em;
 }

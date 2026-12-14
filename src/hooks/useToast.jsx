@@ -102,7 +102,7 @@ export const ToastProvider = ({ children }) => {
       <div style={{
         position: "fixed", top: 16, right: 16, zIndex: 9999,
         display: "flex", flexDirection: "column", gap: 8,
-        pointerEvents: "none", fontFamily: "monospace",
+        pointerEvents: "none", fontFamily: "var(--font-mono)",
       }}>
         {/* Las regiones existen siempre: un lector solo anuncia cambios dentro de una región ya presente. */}
         <div role="status" aria-live="polite" style={regionStyle}>{list("success")}</div>

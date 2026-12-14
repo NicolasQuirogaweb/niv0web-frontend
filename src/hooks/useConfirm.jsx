@@ -9,7 +9,7 @@ const CLOSED = { open: false, title: "", message: "", confirmLabel: "", tone: "d
 
 const BUTTON = {
   padding: "8px 20px", borderRadius: 6,
-  cursor: "pointer", fontSize: 13, fontFamily: "monospace",
+  cursor: "pointer", fontSize: 13, fontFamily: "var(--font-mono)",
 };
 
 const TONES = {
@@ -95,7 +95,7 @@ export const ConfirmProvider = ({ children }) => {
             position: "fixed", inset: 0, zIndex: 10000,
             background: "rgba(0,0,0,0.6)",
             display: "flex", alignItems: "center", justifyContent: "center",
-            fontFamily: "monospace",
+            fontFamily: "var(--font-mono)",
           }}
         >
           <div
@@ -111,7 +111,7 @@ export const ConfirmProvider = ({ children }) => {
               boxShadow: "0 8px 32px rgba(0,0,0,0.5)",
             }}
           >
-            <h2 id="confirm-title" style={{ color: "#fff", margin: "0 0 8px", fontSize: 15, fontWeight: "bold", fontFamily: "monospace", letterSpacing: "normal" }}>
+            <h2 id="confirm-title" style={{ color: "#fff", margin: "0 0 8px", fontSize: 15, fontWeight: "bold", fontFamily: "var(--font-mono)", letterSpacing: "normal" }}>
               {state.title}
             </h2>
             {state.message && (

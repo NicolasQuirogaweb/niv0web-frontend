@@ -30,6 +30,7 @@
   /* inline-block: el temblor de película (film.css) mueve con transform, que no corre en un link en línea. */
   display: inline-block;
   font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
   color: var(--color-accent);
   text-decoration: none;
   font-size: 28px;

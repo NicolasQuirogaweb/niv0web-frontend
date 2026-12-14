@@ -39,8 +39,13 @@
   --dur-fast: 0.2s;
   --dur-med: 0.4s;
 
-  /* Tipografía (ADR 0006): consola para marca e interfaz, Inter para leer. */
-  --font-body: "Inter", Arial, sans-serif;
-  /* "Red Hat Mono" trae solo el 0 con barra (ver index.html); el resto de las letras es Bebas Neue. */
-  --font-display: "Red Hat Mono", "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;
+  /* Tipografía (ADR 0006): todo escrito a mano. Rock Salt (fibrón seco) para títulos,
+     botones y marca; Reenie Beanie (birome a las 5 AM) para todo lo demás.
+     Reenie Beanie es chica de ojo y Rock Salt muy ancha: font-size-adjust las iguala sin tocar el layout. */
+  --font-hand: "Reenie Beanie", "Comic Sans MS", cursive;
+  --font-body: var(--font-hand);
+  --font-display: "Rock Salt", "Reenie Beanie", cursive;
+  --font-mono: var(--font-hand);
+  --font-adjust: 0.6;
+  --font-display-adjust: 0.42;
 }
