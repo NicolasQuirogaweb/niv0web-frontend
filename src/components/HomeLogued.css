@@ -153,8 +153,10 @@
 /* Instagram y "contactame" van a la esquina inferior derecha (en escritorio), así el menú de
    secciones baja hasta el borde igual que en el home sin loguear y no lo pisa el delay dibujado. */
 @media (min-width: 769px) {
+  /* :not(.home-doodles) iguala la especificidad de la regla que apila el contenido sobre los
+     dibujos; sin eso el <p> quedaba relative, a todo el ancho, y tapaba los links del menú. */
   .home-section-logued > .icon-insta-logued,
-  .home-section-logued > p {
+  .home-section-logued > p:not(.home-doodles) {
     position: absolute;
     right: 40px;
     margin: 0;
@@ -165,7 +167,7 @@
     bottom: 64px;
   }
 
-  .home-section-logued > p {
+  .home-section-logued > p:not(.home-doodles) {
     bottom: 36px;
   }
 }
@@ -177,10 +179,12 @@
     padding-bottom: 16px;
   }
 
+  /* z-index: el menú de secciones (.lt-menu, z-index 1) ocupa todo el ancho y quedaba encima del link. */
   .home-section-logued .admin-home {
     position: absolute;
     right: 40px;
     bottom: 100px;
+    z-index: 2;
     margin: 0 !important;
   }
 }
