@@ -12,6 +12,7 @@
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
   text-align: left;
   box-shadow: 0 30px 80px rgb(0 0 0 / 0.7);
   /* Temblor de proyector en toda la hoja (styles/film.css, ADR 0014). */
@@ -126,8 +127,10 @@
 
 .sleeve-feature-title {
   margin: 0;
-  font: 400 clamp(36px, 5.5vw, 76px) / 0.9 var(--font-display);
-  letter-spacing: 2px;
+  /* `font` resetea font-size-adjust: se vuelve a poner. Grande pero sin desbordar con Rock Salt. */
+  font: 400 clamp(26px, 4vw, 52px) / 1.3 var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -135,7 +138,8 @@
   display: flex;
   flex-wrap: wrap;
   overflow: hidden;
-  padding-top: 0.06em;
+  /* Aire para que el recorte de la animación no muerda los trazos de Rock Salt. */
+  padding: 0.12em 0.1em 0.18em 0;
 }
 
 .sleeve-char {

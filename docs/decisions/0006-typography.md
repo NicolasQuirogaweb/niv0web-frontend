@@ -1,6 +1,6 @@
 # 0006 — Two typefaces: vintage-gear display for interface, Inter for reading
 
-**Status:** accepted · **Date:** 2026-11 · **Revised:** 2026-11-05 (Orbitron → Bebas Neue)
+**Status:** accepted · **Date:** 2026-11 · **Revised:** 2026-11-05 (Orbitron → Bebas Neue) · 2026-12-14 (handwritten: Rock Salt + Reenie Beanie, see below)
 
 ## Context
 
@@ -38,3 +38,11 @@ Details of the vintage look:
 - Bebas Neue has no lowercase: display text always reads in capitals ("NIVØ BEATS").
 - Prices show slashed zeros ("$ 80.ØØØ"), the same as with Orbitron.
 - Fonts load in two Google Fonts requests (Inter + Bebas Neue, and the one-glyph zero) with `display=swap`. Text shows in a fallback font until they arrive.
+
+## Revision 2026-12-14: handwritten, punk
+
+Nicolás wanted the whole site to look handwritten with a pen or a marker, dirtier and more punk, but still readable. From two rounds of previews he chose **Rock Salt** (dry, shaky marker) for display and **Reenie Beanie** (ballpoint at 5 AM) for everything else.
+
+- `--font-display` is Rock Salt and `--font-body` is Reenie Beanie. The two jobs above stay the same. There is a new `--font-mono` (also Reenie Beanie) for the places that used to be `monospace`: admin, toasts, confirm dialogs, 404, settings menu, sample browser, `code`. Nothing on the site keeps a system font.
+- **Size without touching layout.** Reenie Beanie has a very low x-height and Rock Salt is very wide. `html` sets `font-size-adjust: var(--font-adjust)` (0.6) and every display use sets `font-size-adjust: var(--font-display-adjust)` (0.42). Tune those two tokens, not each `font-size`.
+- Inter, Bebas Neue and the Red Hat Mono zero are no longer loaded (one Google Fonts request). Display text now has lowercase and the slashed zero is gone.

@@ -133,7 +133,7 @@ export const MyRoutes = () => {
               </Route>
               <Route
                 path="*"
-                element={<h1 style={{ color: "#fff", textAlign: "center", marginTop: 80, fontFamily: "monospace" }}>{t("notFound.title")}</h1>}
+                element={<h1 style={{ color: "#fff", textAlign: "center", marginTop: 80, fontFamily: "var(--font-mono)" }}>{t("notFound.title")}</h1>}
               />
             </Routes>
           </Suspense>

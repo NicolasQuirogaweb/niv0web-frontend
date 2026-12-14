@@ -15,7 +15,7 @@
   border-radius: 4px;
   background: none;
   color: #888;
-  font: 11px monospace;
+  font: 11px var(--font-mono);
   cursor: pointer;
   transition: color var(--dur-fast), border-color var(--dur-fast);
 }
@@ -95,7 +95,7 @@
   padding: 8px 10px;
   background: linear-gradient(#1d2226, #15191c);
   border-bottom: 1px solid #2a2f33;
-  font: 10px monospace;
+  font: 10px var(--font-mono);
   letter-spacing: 1px;
   color: #889;
 }
@@ -188,7 +188,7 @@
   display: flex;
   justify-content: space-between;
   margin-top: 12px;
-  font: 10px monospace;
+  font: 10px var(--font-mono);
   letter-spacing: 1px;
   color: #889;
   text-transform: uppercase;

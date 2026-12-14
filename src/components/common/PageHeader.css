@@ -4,6 +4,7 @@
 .header-logout {
   all: unset;
   font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
   font-weight: 400;
   font-size: 14px;
   /* El del home hereda 0.04em del h5 (13.28px): 0.53px. */

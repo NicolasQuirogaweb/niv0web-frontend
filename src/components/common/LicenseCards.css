@@ -66,6 +66,7 @@
 .license-price {
   margin: 10px 0 4px;
   font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
   font-size: 40px;
   font-weight: 400;
   color: var(--color-accent);
@@ -109,6 +110,7 @@
 .license-cta {
   display: block;
   font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
   letter-spacing: 1px;
   text-align: center;
   padding: 11px;
