@@ -6,6 +6,7 @@ import { useAuth, useLogout } from "../hooks/useAuth";
 import { SettingsMenu } from "./common/SettingsMenu";
 import { SEO } from "./common/SEO";
 import { LowerThirdMenu } from "./common/LowerThirdMenu";
+import { HomeDoodles } from "./common/HomeDoodles";
 import "./HomeLogued.css";
 import { PageBackground } from "./common/PageBackground";
 import { PAGE_BACKGROUNDS } from "../content/backgrounds";
@@ -44,6 +45,7 @@ export const HomeLogued = () => {
         </a>
       </div>
       <p>{t("nav.contactMe")}</p>
+      <HomeDoodles />
     </section>
     </>
   );

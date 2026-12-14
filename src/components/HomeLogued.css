@@ -84,6 +84,7 @@
 
 .home-section-logued p {
   font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
   letter-spacing: 2px;
   font-size: 19px;
   margin: 2px 0 10px;
@@ -140,5 +141,46 @@
   .icon-insta-logued .instagram-icon {
     font-size: 18px;
     color: var(--color-accent);
+  }
+}
+
+/* El contenido va por encima de los dibujos (<HomeDoodles />, que va último). */
+.home-section-logued > :not(.home-doodles) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Instagram y "contactame" van a la esquina inferior derecha (en escritorio), así el menú de
+   secciones baja hasta el borde igual que en el home sin loguear y no lo pisa el delay dibujado. */
+@media (min-width: 769px) {
+  .home-section-logued > .icon-insta-logued,
+  .home-section-logued > p {
+    position: absolute;
+    right: 40px;
+    margin: 0;
+    text-align: right;
+  }
+
+  .home-section-logued > .icon-insta-logued {
+    bottom: 64px;
+  }
+
+  .home-section-logued > p {
+    bottom: 36px;
+  }
+}
+
+/* El menú de secciones baja hasta el borde como en el home sin loguear: menos aire abajo y el
+   enlace al panel de admin sale del flujo (esquina derecha, arriba de Instagram). */
+@media (min-width: 769px) {
+  .home-section-logued .lt-menu {
+    padding-bottom: 16px;
+  }
+
+  .home-section-logued .admin-home {
+    position: absolute;
+    right: 40px;
+    bottom: 100px;
+    margin: 0 !important;
   }
 }

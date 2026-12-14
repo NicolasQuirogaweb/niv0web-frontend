@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { SettingsMenu } from "./common/SettingsMenu";
 import { SEO } from "./common/SEO";
 import { LowerThirdMenu } from "./common/LowerThirdMenu";
+import { HomeDoodles } from "./common/HomeDoodles";
 import { useAuth } from "../hooks/useAuth";
 import "./Home.css";
 
@@ -34,6 +35,7 @@ export const Home = () => {
           </p>
         )}
       </div>
+      <HomeDoodles />
     </section>
     </>
   );

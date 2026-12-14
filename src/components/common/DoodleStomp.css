@@ -1,0 +1,46 @@
+/* Escena del pie descalzo que pisa el fuzz y explota (<DoodleStomp />). Generado desde la página de prueba. */
+.st-ln{fill:none;stroke:var(--film-white);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.st-fine{stroke-width:1.1;opacity:.75}
+.st-acc{stroke:var(--color-accent)}
+.st-rub{fill:#050607;stroke:var(--film-white);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.st-logo{font:400 30px var(--font-display);font-size-adjust:var(--font-display-adjust);fill:var(--film-white)}
+.st-logoA{fill:var(--color-accent)}
+.st-tiny{font:400 15px var(--font-body);fill:var(--film-white);opacity:.8}
+.st-A{animation-duration:7s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+/* 0-14 levanta y baja la pierna, 16 pisa, 18-46 sube el poder, 50 explota, 50-78 explosión, 82-100 vuelve */
+.st-leg{transform-box:view-box;transform-origin:180px 470px;animation-name:st-leg}
+@keyframes st-leg{0%{transform:rotate(-14deg) translateY(-40px)}12%{transform:rotate(-16deg) translateY(-60px)}16%,100%{transform:none}}
+.st-power{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation-name:st-power;animation-timing-function:linear}
+@keyframes st-power{0%,17%{stroke-dashoffset:var(--l);opacity:1}46%,50%{stroke-dashoffset:0;opacity:1}52%,100%{stroke-dashoffset:0;opacity:0}}
+.st-body{animation-name:st-body}
+@keyframes st-body{0%,49%{opacity:1;transform:none}50%{opacity:0}84%{opacity:0;transform:translateY(20px)}92%,100%{opacity:1;transform:none}}
+.st-bit{transform-box:fill-box;transform-origin:center;opacity:0;animation-name:st-bit;animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+@keyframes st-bit{0%,49%{opacity:0;transform:translate(0,0) rotate(0)}51%{opacity:1}74%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}82%,100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 60px)) rotate(var(--r))}}
+.st-ember{fill:var(--color-accent);animation:st-ember 1.6s ease-in-out infinite alternate}
+@keyframes st-ember{to{fill:#ff6a2a}}
+.st-puff{animation:st-puff 3s ease-in-out infinite}
+@keyframes st-puff{0%{opacity:0;transform:translateY(6px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-26px)}}
+.st-flash{opacity:0;animation-name:st-flash}
+@keyframes st-flash{0%,49%{opacity:0;transform:scale(.3)}51%{opacity:1;transform:scale(1)}58%,100%{opacity:0;transform:scale(1.6)}}
+.st-flash circle{transform-box:fill-box;transform-origin:center}
+.st-calm{animation-name:st-calm}
+@keyframes st-calm{0%,44%{opacity:1}44.5%,90%{opacity:0}92%,100%{opacity:1}}
+.st-scared{opacity:0;animation-name:st-scared}
+@keyframes st-scared{0%,44%{opacity:0}44.5%,49.5%{opacity:1}50%,100%{opacity:0}}
+.st-jointfall{animation-name:st-jointfall;animation-timing-function:ease-in}
+@keyframes st-jointfall{0%,45%{transform:none;opacity:1}49.5%{transform:translate(14px,150px) rotate(160deg);opacity:1}50%,90%{opacity:0;transform:translate(14px,150px)}92%,100%{opacity:1;transform:none}}
+.st-jointfall{transform-box:view-box;transform-origin:205px 246px}
+.st-inflate{transform-box:view-box;transform-origin:160px 400px;animation-name:st-inflate;animation-timing-function:ease-in}
+@keyframes st-inflate{0%,44%{transform:none}46%{transform:scale(1.06,1.04)}47%{transform:scale(1.04,1.07)}48.5%{transform:scale(1.16,1.12)}49.3%{transform:scale(1.13,1.18)}50%{transform:scale(1.32,1.28)}51%,100%{transform:none}}
+.st-cracks{opacity:0;animation-name:st-cracks}
+@keyframes st-cracks{0%,46%{opacity:0}47.5%,50%{opacity:1}50.5%,100%{opacity:0}}
+.st-splat{opacity:0;animation-name:st-splat}
+@keyframes st-splat{0%,49.5%{opacity:0;transform:scale(.4)}51%{opacity:1;transform:scale(1.1)}53%,80%{opacity:1;transform:none}90%,100%{opacity:0}}
+.st-splat > g{transform-box:fill-box}
+.st-drip{stroke-dasharray:50;stroke-dashoffset:50;animation-name:st-drip;animation-timing-function:ease-in}
+@keyframes st-drip{0%,52%{stroke-dashoffset:50}80%,100%{stroke-dashoffset:0}}
+.st-stomp{opacity:0;animation-name:st-stomp}
+@keyframes st-stomp{0%,15%{opacity:0}16%,24%{opacity:1}28%,100%{opacity:0}}
+/* cámaras */
+.st-camPan{animation-name:st-camPan}
+@keyframes st-camPan{0%,18%{transform:translateY(-560px) scale(1)}46%{transform:translateY(-80px)}50%{transform:translateY(-80px) translate(-6px,4px)}52%{transform:translateY(-80px) translate(6px,-4px)}54%,78%{transform:translateY(-80px)}96%,100%{transform:translateY(-560px)}}
