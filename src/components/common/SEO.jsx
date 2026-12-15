@@ -1,9 +1,8 @@
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
-import { PAGE_BACKGROUNDS } from "../../content/backgrounds";
-
-// Imagen que acompaña un link compartido (WhatsApp, Instagram, X): la foto del home.
-export const SHARE_IMAGE = PAGE_BACKGROUNDS.homeLogued.poster;
+// Imagen que acompaña un link compartido (WhatsApp, Instagram, X): la misma que va fija en
+// index.html (los bots que arman la vista previa no ejecutan JS). JPG 1200x630 en public/.
+export const SHARE_IMAGE = "https://niv0web.vercel.app/og-image.jpg";
 
 export const SEO = ({ title, description }) => {
   const { t } = useTranslation();
