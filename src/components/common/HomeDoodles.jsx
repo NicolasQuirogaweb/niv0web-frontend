@@ -190,7 +190,7 @@ export const HomeDoodles = () => {
             <circle cx="108" cy="25" r="1.8" className="hd-dot" />
             <path className="hd-ln" d="M112 18 l2 -10 M106 20 l-2 -9 M36 44 l-4 12 l-6 2 M62 44 l2 12 l6 2 M20 32 l4 -6 l6 4 l5 -7 l6 5 l6 -6 l6 5" />
             <g className="hd-wing">
-              <path className="hd-ln" d="M40 32 C30 0 50 -26 72 -34 C70 -14 84 -12 80 4 C92 0 96 12 88 22 C78 26 62 28 52 32" />
+              <path className="hd-ln" d="M70 32 C76 2 52 -22 26 -34 C30 -14 16 -12 20 4 C8 0 4 12 12 22 C22 26 46 28 62 32" />
             </g>
             <g className="hd-fire">
               <path className="hd-ln hd-acc" d="M124 30 c14 -6 22 4 34 -4 c-6 10 6 12 18 6 c-8 12 -24 14 -34 8 c-6 6 -14 4 -18 -10" />

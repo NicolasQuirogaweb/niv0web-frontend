@@ -76,12 +76,14 @@
 }
 
 .hd-wing {
-  transform-origin: 50px 30px;
+  transform-origin: 52px 32px;
   animation: hd-flap 0.5s ease-in-out infinite alternate;
 }
 
+/* El ala baja hasta casi cerrarse sin pasar debajo del cuerpo (scaleY negativo la daba vuelta). */
 @keyframes hd-flap {
-  to { transform: scaleY(-0.6); }
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0.25); }
 }
 
 .hd-fire {
