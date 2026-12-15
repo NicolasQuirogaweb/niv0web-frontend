@@ -323,6 +323,27 @@
 }
 
 /* Home fuera de la vista (otra pestaña o fuera de pantalla): todo quieto, no gasta. */
+/* Tigre de Hokusai: aparece, respira y se desvanece, como un sueño. Sin filtro de temblor
+   (es un trazo grande y lleno; el ruido sobre él cuesta mucho). */
+.hd-tiger {
+  opacity: 0.85;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    hd-tiger-dream 16s ease-in-out infinite,
+    hd-tiger-breathe 4s ease-in-out infinite alternate;
+}
+
+@keyframes hd-tiger-dream {
+  0%, 100% { opacity: 0; }
+  20%, 70% { opacity: 0.85; }
+}
+
+@keyframes hd-tiger-breathe {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-40px) scale(1.015); }
+}
+
 .hd-paused,
 .hd-paused * {
   animation-play-state: paused !important;

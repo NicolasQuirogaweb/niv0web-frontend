@@ -3,6 +3,7 @@ import { DoodleGunHeart } from "./DoodleGunHeart";
 import { DoodleEcho } from "./DoodleEcho";
 import { DoodleStomp } from "./DoodleStomp";
 import { DoodleStudio } from "./DoodleStudio";
+import { DoodleTiger } from "./DoodleTiger";
 import "./HomeDoodles.css";
 
 // Dibujos a birome de los homes: puro adorno, sin función (ADR 0006, revisión 2026-12-14).
@@ -140,6 +141,7 @@ export const HomeDoodles = () => {
         <DoodleEcho filter={BOIL} />
         <DoodleStomp />
         <DoodleStudio />
+        <DoodleTiger />
 
         {/* Mano que recibe: la estrella aparece cuando la mano ya está dibujada y se va con ella */}
         <g filter={BOIL} className="hd-desktop" transform="translate(830 400) scale(.75)">
