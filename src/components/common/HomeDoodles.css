@@ -75,25 +75,25 @@
   93%, 100% { opacity: 0; transform: scale(0.5); }
 }
 
-.hd-wing {
-  transform-origin: 52px 32px;
-  animation: hd-flap 0.5s ease-in-out infinite alternate;
+/* Serpiente alada (<DoodleWyvern />): el ala aletea desde el hombro y el cuerpo ondula. */
+.hd-wyvern-wing {
+  transform-origin: 290px 150px;
+  animation: hd-flap 0.7s ease-in-out infinite alternate;
 }
 
-/* El ala baja hasta casi cerrarse sin pasar debajo del cuerpo (scaleY negativo la daba vuelta). */
 @keyframes hd-flap {
-  from { transform: scaleY(1); }
-  to { transform: scaleY(0.25); }
+  from { transform: rotate(-6deg) scaleY(1.04); }
+  to { transform: rotate(9deg) scaleY(0.72); }
 }
 
-.hd-fire {
-  opacity: 0;
-  animation: hd-puff 14s linear infinite;
+.hd-wyvern-body {
+  transform-origin: 300px 150px;
+  animation: hd-slither 1.4s ease-in-out infinite alternate;
 }
 
-@keyframes hd-puff {
-  0%, 46%, 66%, 100% { opacity: 0; }
-  50%, 62% { opacity: 1; }
+@keyframes hd-slither {
+  from { transform: skewX(-4deg) translateY(2px); }
+  to { transform: skewX(4deg) translateY(-2px); }
 }
 
 /* ---- Revólver y corazón (<DoodleGunHeart />): ciclo de 8s ---- */

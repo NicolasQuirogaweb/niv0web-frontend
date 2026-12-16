@@ -4,10 +4,11 @@ import { DoodleEcho } from "./DoodleEcho";
 import { DoodleStomp } from "./DoodleStomp";
 import { DoodleStudio } from "./DoodleStudio";
 import { DoodleTiger } from "./DoodleTiger";
+import { DoodleWyvern } from "./DoodleWyvern";
 import "./HomeDoodles.css";
 
 // Dibujos a birome de los homes: puro adorno, sin función (ADR 0006, revisión 2026-12-14).
-// Dragón que cruza, ojo que sigue el puntero, calavera, sol/luna/planetas, alquimia,
+// Serpiente alada que cruza, ojo que sigue el puntero, calavera, sol/luna/planetas, alquimia,
 // Sri Yantra, mano que recibe y espiral. El trazo "tiembla" cambiando la semilla del ruido.
 //
 // Rendimiento: el temblor (filtro de ruido) va en grupos chicos, nunca sobre todo el SVG;
@@ -177,28 +178,8 @@ export const HomeDoodles = () => {
           </g>
         </g>
 
-        {/* Dragón que cruza y tira fuego */}
-        {/* animateMotion y no offset-path: sigue el camino en unidades del SVG, así no se desvía al escalar. */}
-        <g className="hd-dragon">
-          <animateMotion
-            dur="14s"
-            repeatCount="indefinite"
-            rotate="auto"
-            path="M-200 290 C 200 200, 420 380, 700 270 S 1100 220, 1400 300"
-          />
-          <g transform="translate(-78 -39) scale(1.3)">
-            <path className="hd-ln" d="M0 34 C20 30 40 40 60 32 C78 26 92 30 104 22 L118 18 L112 28 L122 32 L106 36 C96 44 76 46 60 44 C40 44 22 42 0 34 Z" />
-            <path className="hd-ln" d="M0 34 C-20 30 -34 44 -52 36 C-62 32 -70 40 -78 34 M-78 34 l-8 -8 M-78 34 l-10 4" />
-            <circle cx="108" cy="25" r="1.8" className="hd-dot" />
-            <path className="hd-ln" d="M112 18 l2 -10 M106 20 l-2 -9 M36 44 l-4 12 l-6 2 M62 44 l2 12 l6 2 M20 32 l4 -6 l6 4 l5 -7 l6 5 l6 -6 l6 5" />
-            <g className="hd-wing">
-              <path className="hd-ln" d="M70 32 C76 2 52 -22 26 -34 C30 -14 16 -12 20 4 C8 0 4 12 12 22 C22 26 46 28 62 32" />
-            </g>
-            <g className="hd-fire">
-              <path className="hd-ln hd-acc" d="M124 30 c14 -6 22 4 34 -4 c-6 10 6 12 18 6 c-8 12 -24 14 -34 8 c-6 6 -14 4 -18 -10" />
-            </g>
-          </g>
-        </g>
+        {/* Serpiente alada que cruza (antes era un dragón dibujado a mano) */}
+        <DoodleWyvern />
       </g>
     </svg>
   );
