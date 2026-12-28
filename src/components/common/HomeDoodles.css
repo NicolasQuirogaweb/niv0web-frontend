@@ -309,16 +309,27 @@
 }
 
 @media (max-width: 768px) {
-  .home-doodles > g > :not(.hd-mobile, .hd-dragon) {
+  /* Celular (la pantalla muestra la franja x ≈ 440-760): solo la serpiente que cruza, el estudio
+     que explota, la calavera y el tigre (.hd-m), acomodados en esa franja. El resto pesa demasiado. */
+  .home-doodles > g > :not(.hd-m, .hd-dragon) {
     display: none;
   }
 
-  .hd-mobile {
-    display: inline;
+  /* El transform de CSS reemplaza al del atributo: estas son las posiciones completas en celular. */
+  .hd-m-studio {
+    transform: translate(180px, 70px) scale(0.7);
+  }
+
+  .hd-m-skull {
+    transform: translate(25px, 80px) scale(0.85);
+  }
+
+  .hd-m-tiger {
+    transform: translate(540px, 345px) scale(0.12);
   }
 
   .home-doodles {
-    opacity: 0.6;
+    opacity: 0.75;
   }
 }
 
