@@ -127,7 +127,7 @@ export const HomeDoodles = () => {
         </g>
 
         {/* Calavera */}
-        <path filter={BOIL} className="hd-ln hd-draw hd-desktop" style={{ "--l": 330, "--d": "2.5s" }} transform="translate(200 50)" d="M560 300 c-30 0 -46 26 -40 52 c4 16 18 20 18 34 l40 0 c0 -14 14 -18 18 -34 c6 -26 -10 -52 -36 -52 Z M548 344 a8 8 0 1 0 1 0 M584 344 a8 8 0 1 0 1 0 M562 390 l0 10 M574 390 l0 10" />
+        <path filter={BOIL} className="hd-ln hd-draw hd-desktop hd-m hd-m-skull" style={{ "--l": 330, "--d": "2.5s" }} transform="translate(200 50)" d="M560 300 c-30 0 -46 26 -40 52 c4 16 18 20 18 34 l40 0 c0 -14 14 -18 18 -34 c6 -26 -10 -52 -36 -52 Z M548 344 a8 8 0 1 0 1 0 M584 344 a8 8 0 1 0 1 0 M562 390 l0 10 M574 390 l0 10" />
 
         {/* Alquimia: arriba, entre el Sri Yantra y el ojo (la derecha es del revólver y el corazón) */}
         <g filter={BOIL} className="hd-desktop" transform="translate(-40 -190) scale(.8)">
@@ -141,7 +141,9 @@ export const HomeDoodles = () => {
         <DoodleGunHeart filter={BOIL} />
         <DoodleEcho filter={BOIL} />
         <DoodleStomp />
-        <DoodleStudio />
+        <g className="hd-m hd-m-studio">
+          <DoodleStudio />
+        </g>
         <DoodleTiger />
 
         {/* Mano que recibe: la estrella aparece cuando la mano ya está dibujada y se va con ella */}
